@@ -8,9 +8,13 @@ const gradients = {
   Resource: "linear-gradient(145deg,#3BCF8E,#0B5A42)",
 };
 
-export default function BookCover({ title, type = "Book", size = "md", className = "" }) {
-  const w = size === "lg" ? 180 : size === "sm" ? 120 : 150;
-  const h = w * 1.42;
+// Pass `image` to wrap a real cover artwork in the 3D mockup; without it a
+// branded gradient cover is generated from `title` / `type`.
+const widths = { sm: 120, md: 150, lg: 180, xl: 230, "2xl": 290 };
+
+export default function BookCover({ title, type = "Book", size = "md", image, className = "" }) {
+  const w = widths[size] || widths.md;
+  const h = w * (image ? 1.412 : 1.42);
   const bg = gradients[type] || gradients.Book;
 
   return (
@@ -34,7 +38,26 @@ export default function BookCover({ title, type = "Book", size = "md", className
             transformOrigin: "left",
           }}
         />
-        {/* front cover */}
+        {image ? (
+          <div className="relative h-full w-full overflow-hidden rounded-sm rounded-l-[3px] bg-white shadow-[18px_24px_50px_-20px_rgba(10,10,10,0.75)]">
+            <img
+              src={image}
+              alt={`${title} — book cover`}
+              className="h-full w-full object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+            <span
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(105deg,rgba(255,255,255,0.22) 0%,rgba(255,255,255,0) 32%)",
+              }}
+            />
+            <span className="pointer-events-none absolute left-[7px] top-0 h-full w-px bg-black/15" />
+            <span className="pointer-events-none absolute inset-0 rounded-sm ring-1 ring-inset ring-black/10" />
+          </div>
+        ) : (
         <div
           className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-sm rounded-l-[3px] p-4 text-white shadow-[14px_18px_40px_-18px_rgba(10,10,10,0.7)]"
           style={{ background: bg }}
@@ -68,6 +91,7 @@ export default function BookCover({ title, type = "Book", size = "md", className
             Evergreen Thecla
           </div>
         </div>
+        )}
       </div>
     </div>
   );

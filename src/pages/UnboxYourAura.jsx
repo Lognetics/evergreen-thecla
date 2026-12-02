@@ -1,13 +1,16 @@
 import { Link } from "react-router-dom";
-import { Check, Sparkles, ArrowRight, Star } from "lucide-react";
+import { Check, Sparkles, ArrowRight, ArrowUpRight, Star } from "lucide-react";
 import PageHero from "../components/ui/PageHero";
 import Reveal, { Stagger, StaggerItem } from "../components/ui/Reveal";
 import SectionHeading from "../components/ui/SectionHeading";
 import { getIcon } from "../components/ui/icons";
 import { VideoCard } from "../components/ui/VideoPlayer";
-import { auraFeatures, auraHelps } from "../data/content";
+import BookCover from "../components/ui/BookCover";
+import { auraFeatures, auraHelps, books } from "../data/content";
 import { portraits } from "../data/images";
 import { videos } from "../data/videos";
+
+const auraBook = books.find((b) => b.slug === "unboxing-your-aura");
 
 const benefits = [
   "Build unshakeable confidence",
@@ -199,6 +202,64 @@ export default function UnboxYourAura() {
                 </div>
               </Reveal>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* The book */}
+      <section className="bg-white py-24">
+        <div className="container-px grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <Reveal dir="left" className="relative flex justify-center">
+            <div className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-light/25 blur-3xl" />
+            <div className="relative">
+              <BookCover title={auraBook.title} image={auraBook.cover} size="xl" />
+            </div>
+          </Reveal>
+          <div>
+            <SectionHeading
+              align="left"
+              eyebrow="The Book"
+              title={auraBook.title}
+              intro={auraBook.subtitle}
+            />
+            <Reveal dir="up" delay={0.1}>
+              <p className="mt-6 leading-relaxed text-ink/65">{auraBook.text}</p>
+              <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
+                {auraBook.inside.map((x) => (
+                  <li key={x} className="flex items-start gap-2.5 text-sm text-ink/75">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-gradient text-white">
+                      <Check size={12} />
+                    </span>
+                    {x}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <a
+                  href={auraBook.buyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Buy ${auraBook.title} on Selar (opens in a new tab)`}
+                  className="btn-primary"
+                >
+                  Get Your Copy <ArrowUpRight size={15} />
+                </a>
+                <div className="flex items-baseline gap-2.5">
+                  <span className="font-display text-2xl font-bold text-gradient">
+                    {auraBook.price}
+                  </span>
+                  {auraBook.compareAt && (
+                    <span className="text-sm text-ink/40 line-through">{auraBook.compareAt}</span>
+                  )}
+                </div>
+              </div>
+              <Link
+                to="/books"
+                className="mt-5 inline-flex items-center gap-1.5 font-accent text-xs font-semibold uppercase tracking-wider text-brand hover:text-brand-deep"
+              >
+                See all books <ArrowRight size={13} />
+              </Link>
+            </Reveal>
           </div>
         </div>
       </section>

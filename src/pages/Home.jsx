@@ -7,6 +7,7 @@ import {
   Users,
   BookOpen,
   GraduationCap,
+  ArrowUpRight,
 } from "lucide-react";
 import GlowBg from "../components/ui/GlowBg";
 import Reveal, { Stagger, StaggerItem } from "../components/ui/Reveal";
@@ -15,11 +16,12 @@ import Stat from "../components/ui/Stat";
 import ServiceCard from "../components/ui/ServiceCard";
 import Testimonials from "../components/ui/Testimonials";
 import CTABand from "../components/ui/CTABand";
+import BookCover from "../components/ui/BookCover";
 import HeroSlider from "../components/HeroSlider";
 import BlogCarousel from "../components/BlogCarousel";
 import { VideoCard } from "../components/ui/VideoPlayer";
 import { getIcon } from "../components/ui/icons";
-import { brand, services, stats, auraFeatures, auraHelps, networkArms } from "../data/content";
+import { brand, services, stats, auraFeatures, auraHelps, networkArms, books } from "../data/content";
 import { portraits, features } from "../data/images";
 import { videos } from "../data/videos";
 
@@ -283,6 +285,58 @@ export default function Home() {
                 </Reveal>
               );
             })}
+          </Stagger>
+        </div>
+      </section>
+
+      {/* ============ BOOKS ============ */}
+      <section className="relative overflow-hidden bg-dark-emerald py-24 text-white">
+        <GlowBg variant="dark" />
+        <div className="container-px relative">
+          <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+            <SectionHeading
+              align="left"
+              light
+              gold
+              eyebrow="Books by Evergreen Thecla"
+              title="Books for your becoming"
+              intro="Three practical, faith-rooted guides to help you build confidence, discover who you are and finally begin."
+            />
+            <Reveal>
+              <Link to="/books" className="btn-outline shrink-0">
+                Explore All Books
+              </Link>
+            </Reveal>
+          </div>
+          <Stagger className="mt-14 grid gap-7 md:grid-cols-3">
+            {books.map((b) => (
+              <StaggerItem key={b.slug}>
+                <div className="glass group flex h-full flex-col items-center rounded-3xl p-7 text-center transition-colors duration-500 hover:bg-white/10">
+                  <div className="transition-transform duration-500 group-hover:-translate-y-1.5">
+                    <BookCover title={b.title} image={b.cover} size="lg" />
+                  </div>
+                  <h3 className="mt-8 text-xl text-white">{b.title}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-white/65">
+                    {b.subtitle}
+                  </p>
+                  <div className="mt-5 flex items-baseline gap-2.5">
+                    <span className="font-display text-2xl font-bold text-gold">{b.price}</span>
+                    {b.compareAt && (
+                      <span className="text-sm text-white/45 line-through">{b.compareAt}</span>
+                    )}
+                  </div>
+                  <a
+                    href={b.buyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Buy ${b.title} on Selar (opens in a new tab)`}
+                    className="btn-gold mt-5 w-full"
+                  >
+                    Buy Now <ArrowUpRight size={15} />
+                  </a>
+                </div>
+              </StaggerItem>
+            ))}
           </Stagger>
         </div>
       </section>
